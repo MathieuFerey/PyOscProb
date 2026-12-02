@@ -330,7 +330,7 @@ def build_energy_smearing_matrix(E):
     return S
 
 
-def plot_oscillograms(Thetaz, E, P_alpha, init_flavour, final_flavours=["e", "mu", "tau"], anti=False, title=None):
+def plot_oscillograms(Thetaz, E, P_alpha, init_flavour, final_flavours=["e", "mu", "tau"], anti=False, title=None, logx=False):
 
     if len(final_flavours) == 0:
         raise ValueError("At least one final flavor must be specified.")
@@ -342,7 +342,7 @@ def plot_oscillograms(Thetaz, E, P_alpha, init_flavour, final_flavours=["e", "mu
     elif len(final_flavours) == 2:
         figsize = (12, 5)
     elif len(final_flavours) == 3:
-        figsize = (18, 5)
+        figsize = (30, 8)
 
     plt.figure(figsize=figsize)
 
@@ -350,17 +350,20 @@ def plot_oscillograms(Thetaz, E, P_alpha, init_flavour, final_flavours=["e", "mu
 
         plt.subplot(1, len(final_flavours), i+1)
 
-        plt.pcolormesh(E.value, np.cos(Thetaz), P_alpha[final_flavour], shading="auto", cmap="hot", vmin=0, vmax=1)
+        plt.pcolormesh(E.value, np.cos(Thetaz), P_alpha[final_flavour], shading="auto", cmap="hot", vmin=0.8, vmax=1.5, rasterized=True)
+        #plt.pcolormesh(E.value, np.cos(Thetaz), P_alpha[final_flavour], shading="auto", cmap="hot", rasterized=True)
+
         plt.colorbar(label="Probability")
 
-        plt.xscale("log")
+        if logx:
+            plt.xscale("log")
         plt.xlabel(r"$E_\nu$" + f" [{E.unit}]")
         plt.ylabel(r"cos($\theta_z$)")
 
         if anti:
-            plt.title(f"${flavour_to_latex_anti[init_flavour]} \\to {flavour_to_latex_anti[final_flavour]}$")
+            plt.title(f"${flavour_to_latex_anti[init_flavour]} \\to {flavour_to_latex_anti[final_flavour]}$", fontsize=25)
         else:
-            plt.title(f"${flavour_to_latex[init_flavour]} \\to {flavour_to_latex[final_flavour]}$")
+            plt.title(f"${flavour_to_latex[init_flavour]} \\to {flavour_to_latex[final_flavour]}$", fontsize=25)
 
     if title is not None:
         plt.suptitle(title, fontsize=25)

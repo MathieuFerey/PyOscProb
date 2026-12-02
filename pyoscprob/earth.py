@@ -43,10 +43,10 @@ class EarthModel:
         if layers is None:
             self.layers = [
                 Layer("Atmosphere", 6371*u.km, (6371 + 500)*u.km, 0.0*u.g/u.cm**3, 0.4),
-                Layer("Crust", 5701*u.km, 6371*u.km, 3.3*u.g/u.cm**3, 0.4),
-                Layer("Mantle", 3480*u.km, 5701*u.km, 5.0*u.g/u.cm**3, 0.4),
-                Layer("Outer Core", 1220*u.km, 3480*u.km, 11.3*u.g/u.cm**3, 0.4),
-                Layer("Inner Core", 0*u.km, 1220*u.km, 13.0*u.g/u.cm**3, 0.4),
+                Layer("Crust", 5701*u.km, 6371*u.km, 3.3*u.g/u.cm**3, 0.497),
+                Layer("Mantle", 3480*u.km, 5701*u.km, 5.0*u.g/u.cm**3, 0.497),
+                Layer("Outer Core", 1220*u.km, 3480*u.km, 11.3*u.g/u.cm**3, 0.468),
+                Layer("Inner Core", 0*u.km, 1220*u.km, 13.0*u.g/u.cm**3, 0.468),
             ]
         else:
             self.layers = layers

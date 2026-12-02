@@ -6,12 +6,12 @@ class OscillationParameters:
 
     def __init__(
         self,
-        dm21=7.49e-5 * u.eV**2,
-        dm32=2.513e-3 * u.eV**2,
-        sin212=0.308,
-        sin223=0.470,
-        sin213=2.215e-2,
-        deltaCP=3.7,
+        dm21=7.53e-5 * u.eV**2,
+        dm32=2.509e-3 * u.eV**2,
+        sin212=0.307,
+        sin223=0.528,
+        sin213=2.218e-2,
+        deltaCP=-1.601,
         hierarchy=1,
     ):
 
@@ -174,7 +174,7 @@ class OscillationParameters:
                     [
                         0,
                         self.dm21.value,
-                        -self.dm32.value - self.dm21.value,
+                        -self.dm32.value + self.dm21.value,
                     ]
                 )
                 * self.dm21.unit
